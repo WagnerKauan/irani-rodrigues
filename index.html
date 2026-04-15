@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Irani Rodrigues | Massoterapia & terapias</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#c96a2b",              // laranja principal (quente e elegante)
+            "primary-container": "#f3d2b8",   // fundo suave
+            "primary-fixed": "#f3d2b8",
+            "primary-fixed-dim": "#e0b18a",
+            "primary-dim": "#a55422",
+
+            "on-primary": "#ffffff",
+            "on-primary-container": "#5a2e12",
+            "on-primary-fixed": "#5a2e12",
+            "on-primary-fixed-variant": "#7a3f19",
+
+            "secondary": "#7a5a3a",           // tom madeira
+            "secondary-container": "#e8d6c3",
+            "secondary-fixed": "#e8d6c3",
+            "secondary-fixed-dim": "#d4bda4",
+
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#4a3422",
+            "on-secondary-fixed": "#4a3422",
+            "on-secondary-fixed-variant": "#5c4330",
+
+            "tertiary": "#a87c52",            // marrom claro elegante
+            "tertiary-container": "#f1e3d3",
+            "tertiary-fixed": "#f1e3d3",
+            "tertiary-fixed-dim": "#d9c2a7",
+
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#5a4030",
+            "on-tertiary-fixed": "#5a4030",
+            "on-tertiary-fixed-variant": "#70523f",
+
+            "background": "#fbf8f4",
+            "surface": "#fbf8f4",
+            "surface-dim": "#e6e2dc",
+            "surface-bright": "#ffffff",
+
+            "surface-container": "#f3efe9",
+            "surface-container-low": "#f8f5f0",
+            "surface-container-high": "#ebe6df",
+            "surface-container-highest": "#e2ddd6",
+
+            "on-background": "#2e2a26",
+            "on-surface": "#2e2a26",
+            "on-surface-variant": "#6b665f",
+
+            "outline": "#b7b1a8",
+            "outline-variant": "#d6d0c7",
+
+            "error": "#b3261e",
+            "on-error": "#ffffff",
+            "error-container": "#f9dedc",
+            "on-error-container": "#410e0b"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Manrope"],
+            "label": ["Manrope"]
+          }
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="selection:bg-primary-container selection:text-primary">
+  <!-- TopNavBar -->
+  <nav
+    class="fixed top-0 w-full z-50 bg-stone-50/80 dark:bg-stone-950/80 backdrop-blur-xl shadow-sm shadow-emerald-900/5 transition-all duration-300 px-6">
+    <div class="flex justify-between items-center py-4 max-w-7xl mx-auto font-['Plus_Jakarta_Sans'] tracking-tight">
+      <a href="#" class="text-2xl font-semibold tracking-tighter text-primary dark:text-primary">Irani Rodrigues
+      </a>
+      <div class="hidden md:flex items-center space-x-10">
+        <a href="#services" class="nav-link relative text-stone-600 dark:text-orange-50 hover:text-orange-800 transition-all duration-300
+          after:content-[''] after:absolute after:left-0 after:-bottom-1
+          after:w-0 after:h-[2px] after:bg-orange-500
+          after:transition-all after:duration-300
+          hover:after:w-full">
+          Serviços
+        </a>
+
+        <a class="nav-link relative text-stone-600 dark:text-orange-50 hover:text-orange-800 transition-all duration-300
+          after:content-[''] after:absolute after:left-0 after:-bottom-1
+          after:w-0 after:h-[2px] after:bg-orange-500
+          after:transition-all after:duration-300
+          hover:after:w-full" href="#about">Sobre</a>
+
+        <a class="nav-link relative text-stone-600 dark:text-orange-50 hover:text-orange-800 transition-all duration-300
+          after:content-[''] after:absolute after:left-0 after:-bottom-1
+          after:w-0 after:h-[2px] after:bg-orange-500
+          after:transition-all after:duration-300
+          hover:after:w-full" href="#environment">Espaço</a>
+
+        <a class="nav-link relative text-stone-600 dark:text-orange-50 hover:text-orange-800 transition-all duration-300
+          after:content-[''] after:absolute after:left-0 after:-bottom-1
+          after:w-0 after:h-[2px] after:bg-orange-500
+          after:transition-all after:duration-300
+          hover:after:w-full" href="#contact">Contato</a>
+      </div>
+      <a class="hidden md:block bg-primary text-on-primary px-6 py-3 rounded-full font-semibold hover:opacity-80 transition-all duration-300 cursor-pointer"
+        href="https://wa.me/5511995964024?text=Olá,%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20sessão"
+        target="_blank">
+        Reservar sessão
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-open"
+        class="md:hidden text-on-surface hover:text-primary transition-colors focus:outline-none"
+        aria-label="Abrir menu">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Background Overlay -->
+  <div id="mobile-overlay"
+    class="fixed inset-0 z-[60] bg-stone-900/20 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+  </div>
+
+  <!-- Mobile Menu Card -->
+  <div id="mobile-menu"
+    class="fixed top-4 left-4 right-4 z-[70] bg-surface-bright dark:bg-stone-900 rounded-3xl p-6 shadow-2xl opacity-0 pointer-events-none translate-y-[-20px] transition-all duration-300 md:hidden flex flex-col">
+    <div class="flex justify-between items-center mb-8">
+      <div class="flex items-center">
+        <span
+          class="text-xl text-primary dark:text-primary font-semibold tracking-tight text-on-surface font-['Plus_Jakarta_Sans']">Irani
+          Rodrigues</span>
+      </div>
+      <button id="mobile-menu-close"
+        class="text-on-surface-variant hover:text-primary transition-colors focus:outline-none"
+        aria-label="Fechar menu">
+        <span class="material-symbols-outlined text-3xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex flex-col space-y-6 font-['Plus_Jakarta_Sans'] mb-8">
+      <a href="#services"
+        class="mobile-nav-link text-lg font-medium text-on-surface hover:text-primary transition-colors">Serviços</a>
+      <a href="#about"
+        class="mobile-nav-link text-lg font-medium text-on-surface hover:text-primary transition-colors">Sobre</a>
+      <a href="#environment"
+        class="mobile-nav-link text-lg font-medium text-on-surface hover:text-primary transition-colors">Espaço</a>
+      <a href="#contact"
+        class="mobile-nav-link text-lg font-medium text-on-surface hover:text-primary transition-colors">Contato</a>
+    </div>
+
+    <div class="pt-6 border-t border-outline-variant/30">
+      <a href="https://wa.me/5511995964024?text=Olá,%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20sessão"
+        target="_blank"
+        class="w-full flex justify-center bg-primary text-on-primary py-4 rounded-2xl font-bold shadow-md hover:opacity-90 transition-opacity">
+        Agendar pelo WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img class="w-full h-full object-cover "
+          data-alt="Interior de spa de luxo com iluminação suave e aconchegante, mesa de massagem com lençóis brancos e texturas de pedra natural."
+          src="assets/images/heroImgBackground.webp" />
+        <div class="absolute inset-0 bg-black/50"></div>
+      </div>
+      <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        <h1 class="headline-font text-4xl md:text-6xl font-extrabold text-white tracking-tighter mb-8 leading-[1.1]">
+          Destrave seu corpo e sua mente.
+        </h1>
+        <p class="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto font-body leading-relaxed">
+          Um atendimento pensado para aliviar o estresse, reduzir a ansiedade e ajudar você a voltar a dormir melhor
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://wa.me/5511995964024?text=Olá,%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20sessão"
+            target="_blank"
+            class="btn-gradient btn-shine cursor-pointer text-white px-8 py-4 rounded-full text-lg font-bold shadow-lg hover:scale-105 transition-all duration-300">
+            Agendar pelo WhatsApp
+          </a>
+
+          <a href="#services"
+            class="bg-white/10 cursor-pointer backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-full text-lg font-medium hover:bg-white/20 transition-all">
+            Ver Serviços
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section Redesign -->
+    <section id="services" class="py-32 px-6 bg-background">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-20 flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+          <div>
+            <span class="label-md uppercase tracking-[0.2em] text-primary font-bold mb-4 block">Especialidades</span>
+            <h2 class="headline-font text-4xl md:text-5xl font-bold text-on-surface">Destravar corpo e mente</h2>
+          </div>
+          <div
+            class="flex gap-2 items-center p-1.5 bg-surface-container-high rounded-full w-full sm:w-auto border border-outline-variant/30">
+            <button id="tab-massoterapia"
+              class="flex-1 sm:flex-none px-8 py-3.5 rounded-full bg-primary text-on-primary font-bold shadow-md transition-all whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-primary/50">
+              Massoterapia
+            </button>
+            <button id="tab-terapias"
+              class="flex-1 sm:flex-none px-8 py-3.5 rounded-full text-on-surface-variant font-bold hover:text-on-surface hover:bg-surface-container-highest transition-all whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-outline/50">
+              Terapias
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid">
+          <!-- Cards dinamically rendered by services.js -->
+        </div>
+
+        <div class="mt-16 flex justify-center" id="services-load-more-container">
+          <button id="load-more-btn"
+            class="bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high px-10 py-4 rounded-full font-bold shadow-sm hover:shadow-md transition-all flex items-center gap-2">
+            <span>Ver mais serviços</span>
+            <span class="material-symbols-outlined text-xl">expand_more</span>
+          </button>
+        </div>
+
+        <!-- Terapias Message Component -->
+        <div id="terapias-message" class="hidden flex-col items-center justify-center py-16 text-center h-96">
+          <div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-3xl text-primary">self_improvement</span>
+          </div>
+          <h3 class="headline-font text-3xl font-bold text-on-surface mb-4">Novas terapias em breve</h3>
+          <p class="text-on-surface-variant text-lg max-w-xl mb-10 font-body leading-relaxed">Estamos preparando novas
+            técnicas para cuidar do seu equilíbrio emocional e alinhamento energético. Em breve teremos novidades
+            especiais para você!</p>
+          <button id="btn-back-to-massoterapia"
+            class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold shadow-md hover:opacity-90 hover:scale-105 transition-all">
+            Voltar para Massoterapia
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-surface-container-low px-6" id="about">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+          <div class="relative">
+            <div class="absolute -top-10 -left-10 w-64 h-64 bg-primary-container/30 rounded-full blur-3xl z-0"></div>
+            <img class="relative z-10 w-full rounded-lg shadow-2xl grayscale-[20%]"
+              data-alt="Retrato de uma massagista profissional, vestida com um uniforme branco impecável, sorrindo calorosamente em um ambiente sereno de spa."
+              src="/assets/images/profile.webp" />
+          </div>
+          <div>
+            <span class="label-md uppercase tracking-[0.2em] text-primary font-bold mb-6 block">Sobre a
+              Profissional</span>
+            <h2 class="headline-font text-4xl md:text-5xl font-extrabold text-on-surface mb-6 leading-tight">Cuidado de
+              verdade, sem pressa.</h2>
+            <div class="space-y-6 text-on-surface-variant font-body text-lg leading-relaxed">
+              <p>Com mais de 18 anos de experiência, meu trabalho é focado em cuidar de cada pessoa de forma única,
+                respeitando suas necessidades e seu momento.</p>
+              <p>Ao longo dos anos, me especializei em técnicas que ajudam a aliviar tensões, reduzir o estresse e
+                promover mais equilíbrio físico e mental, com um atendimento tranquilo, atencioso e sem pressa.</p>
+            </div>
+            <div class="mt-6 flex items-center gap-6">
+              <div class="flex flex-col">
+                <span class="text-3xl font-bold text-primary">15k+</span>
+                <span class="text-sm font-medium uppercase tracking-wider text-outline">Sessões Realizadas</span>
+              </div>
+              <div class="w-px h-12 bg-outline-variant/30"></div>
+              <div class="flex flex-col">
+                <span class="text-3xl font-bold text-primary">100%</span>
+                <span class="text-sm font-medium uppercase tracking-wider text-outline">Foco no Cliente</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Environment Section -->
+    <section id="environment" class="py-32 px-6 bg-background" id="environment">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-24">
+          <h2 class="headline-font text-5xl font-extrabold text-on-surface mb-6">Nosso espaço</h2>
+          <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Um ambiente tranquilo, preparado para que você
+            possa relaxar de verdade. Cada detalhe foi pensado para trazer conforto e bem-estar durante o seu
+            atendimento.</p>
+        </div>
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-[800px]">
+          <div class="md:col-span-2 md:row-span-2 rounded-lg overflow-hidden group relative">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              data-alt="Plano geral de um estúdio de massagem sereno com pisos de madeira, plantas de bambu e decoração em tons neutros suaves."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8dq4CMoDhdaMRM6jH3wNs0WWtuzZhZkvGBfC8h-Ko6-sRM0JBMkStKB_Ljg8s1vLIqr-8HZ0NeJFefEvtogIrxwCWlfqEONHbwDYS8GCgGxBOw3h0yUzRs3KjzpliFtNqfB-9HXEb0j7dKC-EK2yQwpIRuXtsAZ2zRjkog5yQmah422tQpi70KUyB8NyWGf4ERbCJZlk3rGKGXyRv0z3ZKY8bMruPOiKaP9CSd_sRCp2wcEr4wDDZttkEWT6MZZnElm22z2JjzzM" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+              <span class="text-white font-semibold text-xl">Harmonia Visual</span>
+            </div>
+          </div>
+          <div class="md:col-span-2 rounded-lg overflow-hidden group relative">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              data-alt="Elementos de spa, incluindo toalhas limpas empilhadas, óleos orgânicos e uma pequena flor sobre uma superfície de pedra."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjRqrLpg_mQlrjUJeRUl3AHNCbz9z31bx0JVyUuFdq_lCdhxbK9u6tG6sMXyeL7vR9I6EokZWimtE9cG--A6GgXkpeBLwdDnOWTQoOiJgNFIqZVtnJBMLbSdJoRkz-Di7hq8CDZRbxcZtieVyBt_UY67NnNKOgsGFvlncBzRsrA4a-6WBAHer8mT8wmxQW9mRh9BzyV-GGboQuQzdWt98QTOq9NhvKbXS7hM6tBNsaUO4UcR59kgCy2ssGhJZjmANgi02KkFCz3Pk" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+              <span class="text-white font-semibold text-xl">Detalhes Sensoriais</span>
+            </div>
+          </div>
+          <div class="rounded-lg overflow-hidden group relative">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              data-alt="Close-up de varetas de incenso aromático queimando em um ambiente sereno de spa."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiTC_ox-K1A0Z2pYcYWFSd_IT8HtUg5e5xRaUxlt9VLImkLoCu-EFW_S9zw-cnk9u6oxHhz7pCL_qyc0iLzwJ_IOLXiOnOhwV7Xu9Jw2zOU8p8v9Jv_ZVx1gKXlgaA1XU2FghUXmcp7VSRvBLzBsH2j9klNibmI2TboePnSJ_F0IJBBTr-2LuA2Ax9clWF9F8Wti-f0vYesmJxeGzKPMbbEDkf-0Zz4imnJrOfpn967H2xA0tnRbvkbC3MMAGwtTFck76jGVFwzAY" />
+          </div>
+          <div class="rounded-lg overflow-hidden group relative">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              data-alt="Área de recepção minimalista de um santuário de bem-estar de alto padrão, com tons bege."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC2egfKazNR0n2j9sIy6CdbFZsf00PulFNLLqW9yxyX4JJW3JCergvCywIzCSOJgSPg5WPIjkJ0ji3nrdtqYWaG7HA5_qOU_WFx4roDpiHA4EvAF4WX9Cb9xE_OOpK9VgfTG4z54ttfl7USjaLHDuWR61GRi8Trp2X_rEVaj_dqypSTkJb-bkNfT0V4lSnmPfbZpMQ9BFUf7tI-JbsVAJbcgxSBtNxi20m-qPtCWfM5lH7cH_8xbgiUTajK_Da4qonfq_U1YQfpJc" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-32 bg-primary-fixed/20 px-6">
+      <div class="max-w-7xl mx-auto ">
+        <div class="text-center mb-20">
+          <span class="material-symbols-outlined text-primary text-5xl mb-4"
+            style="font-variation-settings: 'FILL' 1;">format_quote</span>
+          <h2 class="headline-font text-4xl font-bold text-on-surface">O que dizem nossos clientes</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Testimonial 1 -->
+          <div
+            class="bg-white/80 p-10 rounded-lg shadow-sm border border-outline-variant/10 flex flex-col justify-between space-y-4">
+            <div class="flex text-tertiary">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            </div>
+            <p class="italic text-on-surface-variant leading-relaxed font-body">"Gostei, quando ter vou volta, me
+              ajudo a relaxa das dores que sentia das costa, ajudo a me calma, recomendo"</p>
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center font-bold text-secondary">
+                SP</div>
+              <div>
+                <p class="font-bold text-on-surface">Yasmin Nascimento</p>
+              </div>
+            </div>
+          </div>
+          <!-- Testimonial 2 -->
+          <div
+            class="bg-white/80 p-10 rounded-lg shadow-sm border border-outline-variant/10 flex flex-col justify-between space-y-4">
+            <div class="flex text-tertiary">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            </div>
+            <p class="italic text-on-surface-variant leading-relaxed font-body">"Foi uma experiência maravilhosa tô
+              muito bem as dores sumiu recomendo vou volta"</p>
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center font-bold text-secondary">
+                SP</div>
+              <div>
+                <p class="font-bold text-on-surface">Gilene Rodrigues Salvador</p>
+              </div>
+            </div>
+          </div>
+          <!-- Testimonial 3 -->
+          <div
+            class="bg-white/80 p-10 rounded-lg shadow-sm border border-outline-variant/10 flex flex-col justify-between space-y-4">
+            <div class="flex text-tertiary">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            </div>
+            <p class="italic text-on-surface-variant leading-relaxed font-body">"Boa gostei foi uma hora de
+              relacionamento bom gratidão ❤️❤️❤️❤️"</p>
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center font-bold text-secondary">
+                SP</div>
+              <div>
+                <p class="font-bold text-on-surface">Rogério Manuel</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full flex items-center justify-center mt-16">
+        <a href="https://www.google.com/maps/place/Irani+Rodrigues+Massaterapia/@-23.5592286,-46.8537813,16.25z/data=!4m8!3m7!1s0x94cf018e05cdc9eb:0x5819d8481d106dce!8m2!3d-23.5584005!4d-46.8509357!9m1!1b1!16s%2Fg%2F11xrykhszl?entry=ttu&g_ep=EgoyMDI2MDQxMi4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          class="inline-flex items-center justify-center gap-2 mt-6 px-6 py-3 border border-primary text-primary font-semibold rounded-full hover:bg-primary hover:text-white transition-all duration-300">
+          Ver avaliações no Google
+          <span class="material-symbols-outlined text-lg">open_in_new</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high px-10 py-4 rounded-full font-bold shadow-sm hover:shadow-md transition-all flex items-center gap-2 -->
+
+    <!-- Final CTA Section -->
+    <section class="py-32 px-6">
+      <div
+        class="max-w-5xl mx-auto rounded-xl overflow-hidden bg-primary text-on-primary p-12 md:p-24 text-center relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary-dim opacity-50"></div>
+        <div class="relative z-10">
+          <h2 class="headline-font text-4xl md:text-6xl font-extrabold mb-8 tracking-tighter"> Chega de viver no limite
+          </h2>
+          <p class="text-xl md:text-2xl mb-8 opacity-90 max-w-2xl mx-auto leading-relaxed"> Agende seu horário e comece
+            a aliviar o estresse, relaxar o corpo e dormir melhor</p>
+
+          <div class="w-full flex items-center justify-center">
+            <a href="https://wa.me/5511995964024?text=Olá,%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20sessão"
+              target="_blank"
+              class="bg-on-primary w-fit cursor-pointer block text-primary px-10 py-5 rounded-full text-xl font-bold shadow-xl hover:scale-105 transition-transform active:scale-95">
+              Agendar agora
+            </a>
+          </div>
+          <p class="mt-8 text-sm uppercase tracking-widest opacity-60">Vagas limitadas para esta semana</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-white border-t border-orange-100 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col gap-4 sm:flex-row justify-between">
+
+          <div class="flex items-start gap-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c96a2b" stroke-width="1.8">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-primary dark:text-primary text-sm mb-1">Localização</p>
+              <p class="text-stone-600 text-sm leading-relaxed">Rua Gal. Carneiro, 368<br />Jardim Ana Estela,
+                Carapicuíba — SP</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c96a2b" stroke-width="1.8">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-primary dark:text-primary font-semibold text-sm mb-1">Horário de Atendimento</p>
+              <p class="text-stone-600 text-sm leading-relaxed">Segunda a Sexta: 9h – 20:30h<br />Sábado e domingo 24h
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c96a2b" stroke-width="1.8">
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.51-1.52a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-primary dark:text-primary font-semibold text-sm mb-1">WhatsApp</p>
+              <span class="text-stone-600 text-sm font-medium">(11) 9959-64024</span>
+              <a href="https://wa.me/5511995964024?text=Olá,%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20sessão"
+                target="_blank" class="text-orange-700/70 mt-0.5 hover:underline cursor-pointer block">Clique para
+                conversar</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <!-- Footer -->
+  <footer class="w-full rounded-t-[2rem]  bg-stone-100 dark:bg-stone-900 font-['Manrope'] leading-relaxed px-6">
+    <div class="flex flex-col md:flex-row justify-between items-start gap-8 py-16 max-w-7xl mx-auto">
+      <div class="max-w-xs">
+        <span class="text-lg font-bold text-primary dark:text-primary mb-4 block">Irani Rodrigues</span>
+        <p class="text-stone-600 dark:text-stone-400 text-sm">Oferecendo terapias personalizadas e um ambiente de cura
+          profunda para sua rotina.</p>
+      </div>
+
+
+      <div>
+        <h4 class="font-bold text-primary dark:text-primary mb-4">Navegação</h4>
+        <ul class="space-y-2">
+          <li><a class="text-stone-600 dark:text-stone-400 hover:text-orange-700 transition-colors"
+              href="#services">Serviços</a></li>
+          <li><a class="text-stone-600 dark:text-stone-400 hover:text-orange-700 transition-colors"
+              href="#about">Sobre</a></li>
+          <li><a class="text-stone-600 dark:text-stone-400 hover:text-orange-700 transition-colors"
+              href="#environment">Espaço</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-2 md:col-span-1">
+        <h4 class="font-bold text-primary dark:text-primary mb-4">Redes sociais</h4>
+        <div class="flex gap-3">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/iranimassoterapia/" target="_blank" aria-label="Instagram"
+            class="group w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-primary transition-all duration-300 shadow-md hover:shadow-lg">
+            <svg class="w-4 h-4 text-on-surface-variant group-hover:text-white transition-colors duration-300"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+            </svg>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/irani.rodrigues.37/" target="_blank" aria-label="Facebook"
+            class="group w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-primary transition-all duration-300 shadow-md hover:shadow-md">
+            <svg class="w-4 h-4 text-on-surface-variant group-hover:text-white transition-colors duration-300"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+            </svg>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/5511995964024?text=Olá,%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20sessão"
+            target="_blank" aria-label="WhatsApp"
+            class="group w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-primary transition-all duration-300 shadow-md hover:shadow-md">
+            <svg class="w-4 h-4 text-on-surface-variant group-hover:text-white transition-colors duration-300"
+              viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.057 23.882l6.198-1.625A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.374l-.36-.213-3.68.965.981-3.595-.234-.369A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-stone-200 dark:border-stone-800 py-8 max-w-7xl mx-auto text-center md:text-left">
+      <p class="text-stone-500 dark:text-stone-500 text-xs">
+        © 2026 Dev 
+        <a target="_blank"
+        aria-label="Site do desenvolvedor"
+          href="https://wagnerk-dev.netlify.app/" class="text-primary">
+            Wagner Kauan
+        </a>
+        . Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/navMobile.js"></script>
+  <script type="module" src="js/animations.js"></script>
+  <script type="module" src="js/services.js"></script>
+
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/5511995964024?text=Olá,%20vim%20pelo%20site%20e%20quero%20agendar%20uma%20sessão"
+    target="_blank" aria-label="Converse pelo WhatsApp"
+    class="whatsapp-btn fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 rounded-full text-white shadow-lg hover:scale-110 transition-transform duration-300">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 fill-current" viewBox="0 0 24 24">
+      <path
+        d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+    </svg>
+  </a>
+</body>
+
+</html>
